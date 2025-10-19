@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Προσομοιωτής Σπουδών</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <header>
+        <img src="images/UoC_logo.png" alt="Εικόνα Σχολής" class="header-image">
+        <h1 class="header-title">Προσομοιωτής Σπουδών 2024-25</h1>
+    </header>
+    
+    <h1>Φορτώστε τα αρχεία  </h1>
+    Υποχρεωτικά μαθήματα
+  <input type="file" id="coursesFile" accept=".csv">Επιλογής μαθήματα
+  <input type="file" id="optCoursesFile" accept=".csv">
+  <button id="loadBtn">Load Data</button>
+ <pre id="output"></pre>
+
+
+   <div id="chartContainer" style="display: none;">
+        <canvas id="frequencyChart" width="400" height="200"></canvas>
+    </div>
+
+
+</div>
+
+
+    <div class="n-plus-2-container">
+        <label for="nPlus2Checkbox" class="n-plus-2-button">
+            <input type="checkbox" id="nPlus2Checkbox">
+            <span>Ν+2 (Ο μέγιστος χρόνος φοίτησης είναι 6 έτη)</span>
+        </label>
+    </div>
+
+    
+</div>
+    <div class="input-container">
+    <label for="totalStudentsInput">Αριθμός Φοιτητών για Προσομοίωση:<br><h4>(Επέλεξε 1 Φοιτητή για να δεις την πορεία του)</h4></label>
+    <input type="number" id="totalStudentsInput" value="2500" min="100" max="10000" step="100">
+</div>
+    <button id="runButton">
+        <span id="buttonText">Run Προσομοίωση</span>
+        <div id="loadingSpinner" class="spinner"></div>
+    </button>
+
+   <div id="statsContainer"  style="display: none;">
+    <h2>Στατιστικά Αποφοίτησης</h2>
+    <p id="minPeriod"></p>
+    <p id="maxPeriod"></p>
+    <p id="avgPeriod"></p>
+    <p id="medianPeriod"></p>
+     <p id="nPlus2FailedInfo"></p>
+   
+    <div id="mostTimeConsumingCourse">
+     
+      
+    </div>
+ 
+ <div id="logPanel" class="log-panel" style="display: none;">
+    <div class="log-panel-header">
+        <h3>Πορεία Φοιτητή</h3>
+        <button onclick="document.getElementById('logPanel').style.display='none'" class="close-btn">×</button>
+    </div>
+    <div id="logOutput" class="log-output"></div>
+</div>
+
+<div class="success-rate-container">
+  <h2>Μαζική Εφαρμογή Success Rates</h2>
+  <label for="mandatorySuccessRate">Υποχρεωτικά Μαθήματα:</label>
+  <input type="number" id="mandatorySuccessRate" step="0.01" min="0" max="1" value="0.9">
+  
+  <label for="optionalSuccessRate">Επιλογής Μαθήματα:</label>
+  <input type="number" id="optionalSuccessRate" step="0.01" min="0" max="1" value="0.7">
+  
+  <button id="applySuccessRatesBtn">Εφαρμογή</button>
+</div>
+<div id="coursesList"></div>
+  
+      
+        
+        
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</body>
+</html>

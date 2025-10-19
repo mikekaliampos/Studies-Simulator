@@ -1,0 +1,613 @@
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #1e1e1e; /* Πολύ σκούρο γκρι (σαν editor κώδικα) */
+  margin: 0;
+  padding: 20px;
+  color: #d4d4d4; /* Απαλό γκρι για το κείμενο */
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 30px;
+}
+
+.header-image {
+  width: 80px;
+  height: auto;
+  margin-right: 15px;
+  border-radius: 8px;
+}
+
+.header-title {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  color: #569cd6; /* Γαλάζιο για τον τίτλο (σαν keywords σε κώδικα) */
+  margin: 0;
+}
+
+.container {
+  background-color: #252526; /* Σκούρο γκρι για containers */
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #3c3c3c; /* Απαλό γκρι περίγραμμα */
+}
+
+h1 {
+  margin-bottom: 25px;
+  color: #569cd6; /* Γαλάζιο για headers */
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+}
+
+#coursesList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.course {
+  padding: 20px;
+  border: 1px solid #3c3c3c; /* Απαλό γκρι περίγραμμα */
+  border-radius: 10px;
+  background-color: #2d2d2d; /* Σκούρο γκρι για τα μαθήματα */
+}
+
+.course h3 {
+  margin: 0 0 15px 0;
+  color: #d4d4d4; /* Απαλό γκρι για το κείμενο */
+  font-size: 20px;
+  font-weight: 700;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.course label {
+  display: block;
+  margin-bottom: 8px;
+  color: #9cdcfe; /* Απαλό γαλάζιο για ετικέτες (σαν strings σε κώδικα) */
+  font-weight: 600;
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+}
+
+/* .prerequisites input {
+  margin-right: 8px;
+  padding: 8px;*/
+ /* border: 1px solid #3c3c3c; /* Απαλό γκρι περίγραμμα */
+  /*border-radius: 6px;
+  font-size: 14px;
+  background-color: #1e1e1e; /* Σκούρο φόντο για inputs */
+ /* color: #d4d4d4; /* Απαλό γκρι για το κείμενο */
+/*}*/ 
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  background-color: #0e639c; /* Σκούρο γαλάζιο για κουμπιά */
+  color: white;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #1177bb; /* Φωτεινότερο γαλάζιο στο hover */
+}
+
+#statsContainer {
+  margin-top: 25px;
+  background: #252526; /* Σκούρο γκρι για containers */
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #3c3c3c; /* Απαλό γκρι περίγραμμα */
+}
+
+#statsContainer h2 {
+  color: #569cd6; /* Γαλάζιο για headers */
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+#statsContainer p {
+  font-size: 18px;
+  margin: 12px 0;
+  color: #d4d4d4; /* Απαλό γκρι για το κείμενο */
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+}
+
+.prerequisites input {
+  margin-right: 8px;
+  padding: 8px;
+  border: 1px solid #3c3c3c; /* Απαλό γκρι περίγραμμα */
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #2d2d2d; /* Σκούρο γκρι φόντο */
+  color: #d4d4d4; /* Απαλό γκρι για το κείμενο */
+  transition: border-color 0.3s, background-color 0.3s;
+  appearance: none; /* Απενεργοποίηση default styles του browser */
+  -webkit-appearance: none; /* Για Safari και Chrome */
+  -moz-appearance: none; /* Για Firefox */
+}
+
+.prerequisites input:focus {
+  border-color: #569cd6; /* Γαλάζιο περίγραμμα όταν είναι σε focus */
+  background-color: #3c3c3c; /* Λίγο πιο φωτεινό φόντο όταν είναι σε focus */
+  outline: none; /* Αφαίρεση του default outline */
+}
+
+.prerequisites input::placeholder {
+  color: #6b6b6b; /* Απαλό γκρι για το placeholder */
+}
+
+
+
+
+
+
+/* Κρύψτε τον δείκτη φόρτωσης αρχικά */
+#loadingSpinner {
+  display: none;
+  border: 4px solid #f3f3f3; /* Ανοιχτό γκρι περίγραμμα */
+  border-top: 4px solid #0e639c; /* Σκούρο γαλάζιο για το πάνω μέρος */
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+  margin-left: 10px;
+}
+
+/* Κείμενο του κουμπιού */
+#buttonText {
+  display: inline-block;
+}
+
+/* Animation για τον δείκτη φόρτωσης */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Όταν ο δείκτης φόρτωσης είναι ενεργός */
+.loading #buttonText {
+  display: none; /* Κρύψτε το κείμενο */
+}
+
+.loading #loadingSpinner {
+  display: inline-block; /* Εμφανίστε τον δείκτη φόρτωσης */
+}
+
+/* Προσθήκη στυλ για το γράφημα */
+#frequencyChart {
+  margin-top: 20px;
+  background-color: #2d2d2d; /* Σκούρο φόντο για το γράφημα */
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.n-plus-2-container {
+    margin: 10px 0;
+    font-size: 20px;
+}
+
+.n-plus-2-container label {
+    margin-right: 10px;
+}
+
+.n-plus-2-container input {
+    transform: scale(2); /* Μεγαλώνει το checkbox */
+}
+#mostTimeConsumingCourse {
+    background-color: #2d2d2d;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border-left: 4px solid #0e639c;
+}
+
+#mostTimeConsumingCourse h3 {
+    color: #569cd6;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #3c3c3c;
+    padding-bottom: 10px;
+}
+
+.top-courses-list {
+    margin-top: 15px;
+}
+
+.course-rank {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    margin: 8px 0;
+    background-color: #3c3c3c;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+.course-rank:hover {
+    background-color: #4a4a4a;
+}
+
+.rank-number {
+    font-weight: bold;
+    color: #569cd6;
+    min-width: 30px;
+    font-size: 18px;
+}
+
+.course-name {
+    font-weight: bold;
+    color: #d4d4d4;
+    min-width: 100px;
+    margin: 0 15px;
+}
+
+.course-stats {
+    color: #9cdcfe;
+    font-size: 14px;
+}
+
+/* Ειδικά στυλ για τα πρώτα 3 μαθήματα */
+.course-rank:nth-child(1) { /* 1η θέση */
+    background-color: #2c3e50;
+    border-left: 4px solid gold;
+}
+
+.course-rank:nth-child(2) { /* 2η θέση */
+    background-color: #34495e;
+    border-left: 4px solid silver;
+}
+
+.course-rank:nth-child(3) { /* 3η θέση */
+    background-color: #2c3e50;
+    border-left: 4px solid #cd7f32; /* bronze */
+}
+.top-courses-container {
+    background-color: #2d2d2d;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.top-courses-container h3 {
+    color: #569cd6;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 2px solid #3c3c3c;
+    padding-bottom: 10px;
+}
+
+.courses-category {
+    margin-bottom: 25px;
+}
+
+.courses-category h4 {
+    color: #9cdcfe;
+    margin: 15px 0;
+    padding-left: 10px;
+    border-left: 3px solid #0e639c;
+}
+
+.courses-category:last-child {
+    margin-bottom: 0;
+}
+
+.top-courses-list {
+    margin-top: 10px;
+}
+
+.course-rank {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    margin: 10px 0;
+    background-color: #3c3c3c;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+.course-rank:hover {
+    background-color: #4a4a4a;
+}
+
+.rank-number {
+    font-weight: bold;
+    color: #569cd6;
+    min-width: 30px;
+    font-size: 16px;
+}
+
+.course-name {
+    font-weight: bold;
+    color: #d4d4d4;
+    min-width: 100px;
+    margin: 0 15px;
+    font-size: 14px;
+}
+
+.course-stats {
+    color: #9cdcfe;
+    font-size: 13px;
+}
+
+/* Ειδικά στυλ για τα πρώτα 3 μαθήματα σε κάθε κατηγορία */
+.course-rank:nth-child(1) {
+    background-color: #2c3e50;
+    border-left: 4px solid gold;
+}
+
+.course-rank:nth-child(2) {
+    background-color: #34495e;
+    border-left: 4px solid silver;
+}
+
+.course-rank:nth-child(3) {
+    background-color: #2c3e50;
+    border-left: 4px solid #cd7f32;
+}
+
+/* Διαφορετικό χρώμα για τα μαθήματα επιλογής */
+.courses-category:nth-child(2) .course-rank:nth-child(1) {
+    border-left: 4px solid #ff6b6b;
+}
+
+.courses-category:nth-child(2) .course-rank:nth-child(2) {
+    border-left: 4px solid #ff9e6b;
+}
+
+.courses-category:nth-child(2) .course-rank:nth-child(3) {
+    border-left: 4px solid #ffd56b;
+}
+.input-container {
+    margin: 20px 0;
+    padding: 15px;
+    background-color: #2d2d2d;
+    border-radius: 8px;
+    border: 1px solid #3c3c3c;
+}
+
+.input-container label {
+    display: block;
+    margin-bottom: 8px;
+    color: #9cdcfe;
+    font-weight: 600;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+}
+
+#totalStudentsInput {
+    padding: 10px;
+    border: 1px solid #3c3c3c;
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    width: 150px;
+}
+
+#totalStudentsInput:focus {
+    border-color: #569cd6;
+    outline: none;
+    background-color: #3c3c3c;
+}
+/* Console Viewer */
+.console-viewer {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 80%;
+    height: 300px;
+    background-color: #1e1e1e;
+    border: 2px solid #3c3c3c;
+    border-radius: 8px;
+    display: none;
+    flex-direction: column;
+    z-index: 1000;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.console-viewer.open {
+    display: flex;
+}
+
+.console-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: #2d2d2d;
+    border-bottom: 1px solid #3c3c3c;
+}
+
+.console-header h3 {
+    margin: 0;
+    color: #569cd6;
+    font-size: 16px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: #d4d4d4;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+}
+
+.close-btn:hover {
+    color: #ff6b6b;
+}
+
+.console-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #d4d4d4;
+    background-color: #1e1e1e;
+}
+
+.console-content .log-entry {
+    margin: 2px 0;
+    line-height: 1.4;
+}
+
+.console-content .error {
+    color: #ff6b6b;
+}
+
+.console-content .warning {
+    color: #ffd56b;
+}
+
+.console-content .info {
+    color: #9cdcfe;
+}
+
+.console-controls {
+    display: flex;
+    padding: 10px;
+    background-color: #2d2d2d;
+    border-top: 1px solid #3c3c3c;
+    gap: 10px;
+}
+
+.console-controls button {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    background-color: #3c3c3c;
+    color: #d4d4d4;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.console-controls button:hover {
+    background-color: #4a4a4a;
+}
+
+.open-console-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    background-color: #0e639c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    z-index: 999;
+}
+
+.open-console-btn:hover {
+    background-color: #1177bb;
+}
+
+
+
+
+
+
+.log-panel {
+    background: #2d2d2d;
+    border: 2px solid #569cd6;
+    border-radius: 8px;
+    margin: 20px 0;
+    padding: 15px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.log-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #3c3c3c;
+}
+
+.log-panel-header h3 {
+    margin: 0;
+    color: #569cd6;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.log-output {
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.log-entry {
+    margin: 8px 0;
+    padding: 8px 12px;
+    border-left: 4px solid #569cd6;
+    background: #3c3c3c;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.log-entry:hover {
+    background: #4a4a4a;
+    transform: translateX(5px);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: #d4d4d4;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.close-btn:hover {
+    background: #3c3c3c;
+    color: #f44747;
+}
+
+/* Ειδικά styles για διαφορετικούς τύπους μηνυμάτων */
+.log-entry[style*="color: #4EC9B0"] {
+    border-left-color: #4EC9B0;
+    background: rgba(78, 201, 176, 0.1);
+}
+
+.log-entry[style*="color: #F44747"] {
+    border-left-color: #F44747;
+    background: rgba(244, 71, 71, 0.1);
+}
+
+.log-entry[style*="color: #FFCC66"] {
+    border-left-color: #FFCC66;
+    background: rgba(255, 204, 102, 0.1);
+}
+
+.log-entry[style*="color: #569CD6"] {
+    border-left-color: #569CD6;
+    background: rgba(86, 156, 214, 0.1);
+}
+
+.log-entry[style*="color: #9CDCFE"] {
+    border-left-color: #9CDCFE;
+    background: rgba(156, 220, 254, 0.1);
+}
